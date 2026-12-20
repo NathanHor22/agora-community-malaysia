@@ -1,0 +1,237 @@
+{
+  "part": "camera",
+  "units": "m",
+  "groups": [
+    {
+      "name": "camera_housing",
+      "label": "Hinged camera housing",
+      "explode": [
+        -30,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "name": "camera_housing_lens_carrier",
+          "label": "Lens carrier leaf",
+          "partNumber": "3D-printed black shell (hackathon unit)",
+          "role": "Holds the lens module and flips 180 degrees on the hinge so the camera faces the user or the scene."
+        },
+        {
+          "name": "camera_housing_base",
+          "label": "Base leaf with PCB cavity",
+          "partNumber": "3D-printed black shell (hackathon unit)",
+          "role": "Encloses the camera PCB, carries the hinge knuckles and guides the pin header into the host's left slot."
+        },
+        {
+          "name": "camera_housing_hinge_pin",
+          "label": "Hinge pin",
+          "partNumber": "Stainless steel pin, 1.5 mm",
+          "role": "Axle that the lens carrier rotates on between front-facing and rear-facing modes."
+        },
+        {
+          "name": "camera_housing_flash_windows",
+          "label": "Flash windows and status light pipe",
+          "partNumber": "Clear polycarbonate",
+          "role": "Let the two flash LEDs and the red status LED shine out through the back of the housing."
+        }
+      ]
+    },
+    {
+      "name": "camera_focus_ring",
+      "label": "Focus ring",
+      "explode": [
+        -30,
+        -38,
+        0
+      ],
+      "components": [
+        {
+          "name": "camera_focus_ring_knurled",
+          "label": "Orange knurled focus ring",
+          "partNumber": "3D-printed, lens Version 1",
+          "role": "Grips the lens barrel so you can turn it by hand; clockwise focuses farther away."
+        }
+      ]
+    },
+    {
+      "name": "camera_lens",
+      "label": "SC101IOT lens module",
+      "explode": [
+        -30,
+        -22,
+        0
+      ],
+      "components": [
+        {
+          "name": "camera_lens_holder",
+          "label": "Sensor holder",
+          "partNumber": "AS-AGTO8AI101D4-21",
+          "role": "9 x 9 mm holder that seats the lens barrel over the SC101IOT image sensor."
+        },
+        {
+          "name": "camera_lens_barrel",
+          "label": "Threaded lens barrel",
+          "partNumber": "M8 barrel, d8.9/d8.0 stepped",
+          "role": "Screws in and out of the holder to set focus, turned by the orange ring."
+        },
+        {
+          "name": "camera_lens_front_element",
+          "label": "Front lens element",
+          "partNumber": "Glass, anti-reflection coated",
+          "role": "First element of the lens stack; its coating gives the purple reflection."
+        },
+        {
+          "name": "camera_lens_glass",
+          "label": "Inner lens elements and coatings",
+          "partNumber": "EFL 4.3 mm, F2.4, 52 deg diagonal",
+          "role": "Multi-element lens stack with anti-reflection coating that focuses light onto the 1/4.2 inch sensor."
+        },
+        {
+          "name": "camera_lens_stiffener",
+          "label": "Steel back plate",
+          "partNumber": "0.2 mm steel",
+          "role": "Stiffens the flex under the sensor and gives the module a flat mounting face."
+        },
+        {
+          "name": "camera_lens_fpc",
+          "label": "Sensor flex cable",
+          "partNumber": "24-pin 0.5 mm FPC, 21 mm",
+          "role": "Carries the SC101IOT 1 MP sensor's DVP pixel data, clock, I2C and power to the camera board."
+        }
+      ]
+    },
+    {
+      "name": "camera_pcb",
+      "label": "Camera board V1.4",
+      "explode": [
+        -30,
+        22,
+        0
+      ],
+      "components": [
+        {
+          "name": "camera_pcb_board",
+          "label": "Camera module PCB",
+          "partNumber": "ESP_Mosaico_SC101IOT_CameraBoard_V1_4A",
+          "role": "Carries the camera connector, power, flash and ID circuits between the lens module and the host."
+        },
+        {
+          "name": "camera_pcb_silkscreen",
+          "label": "Legends",
+          "partNumber": "Module-Camera / ESP Mosaico / 20260901 V1.4",
+          "role": "Name, date and version markings plus pad labels."
+        },
+        {
+          "name": "camera_pcb_test_pads",
+          "label": "EEPROM programming pads",
+          "partNumber": "SDA / SCL / WP / GND / 3V3",
+          "role": "Five pads used at the factory to write the module ID into the EEPROM."
+        },
+        {
+          "name": "camera_pcb_fpc_connector",
+          "label": "DVP camera connector",
+          "partNumber": "FPC1, 26-pin 0.5 mm flip-latch FPC",
+          "role": "Clamps the lens module's flex cable and connects the sensor's DVP bus to the board."
+        },
+        {
+          "name": "camera_pcb_flash_led_1",
+          "label": "Camera flash 1",
+          "partNumber": "LED2, white LED",
+          "role": "White flash LED that lights the scene, switched by FLASH_LED_CTRL."
+        },
+        {
+          "name": "camera_pcb_flash_led_2",
+          "label": "Camera flash 2",
+          "partNumber": "LED3, white LED",
+          "role": "Second white flash LED, driven together with flash 1."
+        },
+        {
+          "name": "camera_pcb_status_led",
+          "label": "Indicator LED",
+          "partNumber": "LED1, XL-1608SURC-06",
+          "role": "Red LED that shows when the camera module is active."
+        },
+        {
+          "name": "camera_pcb_ldo",
+          "label": "2.8 V regulator",
+          "partNumber": "U2, ME6211C28M5G-N",
+          "role": "Drops the host's 3.3 V to the 2.8 V analog and I/O supply the image sensor needs."
+        },
+        {
+          "name": "camera_pcb_eeprom",
+          "label": "Module ID EEPROM",
+          "partNumber": "U1, 24C02S (SOT23-5)",
+          "role": "2 kbit I2C memory that tells the host which module is plugged in."
+        },
+        {
+          "name": "camera_pcb_mosfet",
+          "label": "Flash and power switch",
+          "partNumber": "Q3, FDC6312P",
+          "role": "Dual P-channel MOSFET that switches the flash LEDs and sensor power."
+        },
+        {
+          "name": "camera_pcb_oscillator",
+          "label": "20 MHz oscillator",
+          "partNumber": "U3, 20 MHz",
+          "role": "Provides the master clock (XCLK) for the image sensor."
+        },
+        {
+          "name": "camera_pcb_passives",
+          "label": "Resistors and capacitors",
+          "partNumber": "0402 / 0603 (3.9 ohm, 4.7 k, 10 k, 100 nF, 4.7 uF, 10 uF, 15 pF)",
+          "role": "Decoupling capacitors, I2C pull-ups and flash current-limit resistors."
+        },
+        {
+          "name": "camera_pcb_header",
+          "label": "2 x 10 pin header",
+          "partNumber": "H1, 2.54 mm pitch",
+          "role": "Plugs into the host's left socket and carries power, I2C, the DVP camera bus and control lines."
+        }
+      ]
+    },
+    {
+      "name": "camera_sticker",
+      "label": "Instruction label",
+      "explode": [
+        -30,
+        -4,
+        0
+      ],
+      "components": [
+        {
+          "name": "camera_sticker_label",
+          "label": "Printed label",
+          "partNumber": "Hackathon unit label",
+          "role": "Tells you to plug the module into the LEFT side and to rotate the ring clockwise to focus far."
+        }
+      ]
+    }
+  ],
+  "triangles": 90542,
+  "sources": [
+    "Brief coordinate system: socket centre z=0, y=+1.0 mm; module PCB mid-plane y=+1.0 mm; housing right face x=-22.9 mm; height 45.3 mm",
+    "Lens drawing AS-AGTO8AI101D4-21 (F2.4): 9x9 mm base, 3.0/5.4/8.36 mm steps, d8.9/d8.0 barrel, 6 mm FPC neck, 12.5x5.5 mm tail, 24 fingers 0.5 pitch 0.3 wide 2.3 long, 0.2 mm steel, 0.12 mm FPC, 0.3 mm tail incl. PI",
+    "Schematic SCH_ESP_Mosaico_SC101IOT_CameraBoard_V1_4A: part numbers U1 24C02S, U2 ME6211C28M5G-N, U3 20 MHz, Q3 FDC6312P, LED1 XL-1608SURC-06, LED2/LED3, FPC1 26-pin, H1 2x10, R/C values",
+    "Official photos esp-mosaico-camera-v1.4-front/back.png: PCB about 41 x 11.5 mm, U slots, part placement, legends, edge-straddle header",
+    "Official photos camera-module-overview/installed.png: hinge layout, flash windows and status pinhole on the base back, lens carrier flip",
+    "Hackathon photos DSC09874/09876/09870/09872/09868/00053: black shell, orange ring, sticker layout, knuckle positions"
+  ],
+  "estimated": [
+    "Housing thickness 13.7 mm (y -7.2..+6.5) and leaf split plane at y=-2.3 mm",
+    "Lens-carrier face width 14.5 mm (x -37.4..-22.9) and overall width 18.25 mm incl. hinge shelf/knuckles (x to -41.15): wider than the brief's 12.7 mm strip because the 11.5 mm PCB + 2.54 mm header shroud and the photos require it; right face x=-22.9 and z extents follow the brief",
+    "Hinge axis position (x=-39.4, y=-2.275), knuckle radius 1.75 mm, knuckle lengths and the central FPC hood",
+    "Housing corner radius 1.6 mm, edge fillets 0.35 mm, seam 0.15 mm",
+    "Lens axis position x=-30.8, z=0",
+    "Focus ring: OD 10.8 mm, opening 7.0 mm, height 4.0 mm, 26 knurl lobes (the hackathon photos show a near-smooth ring; knurl kept per the official Version 1 lens), 0.2 mm print layers",
+    "Lens internals (element diameters, aperture stop, coating colours)",
+    "FPC routing (wraps the PCB's outer long edge to reach the connector on the PCB back); neck modelled about 8.1 mm long vs 6.5 mm in the drawing",
+    "PCB thickness 1.0 mm, corner radius 1.0 mm, U-slot 2.0 mm wide x 3.3 mm deep with 0.5 mm plated ring",
+    "All SMD part positions (scaled from the official back photo), trace/via routing, designator positions",
+    "FPC connector body 14.4 x 2.25 x 1.0 mm; flash LEDs 3.0 x 3.0 x 0.7 mm; oscillator 2.0 x 1.6 mm",
+    "Header: shroud flush with housing right face, pins reach x=-16.8 mm (6.1 mm insertion), 0.64 mm square pins",
+    "Flash window size 4.24 mm and positions z=+/-13.3 mm; status light pipe d0.88 mm",
+    "Sticker artwork proportions, fonts (Arial) and icon shapes",
+    "IC top markings (S2UD, 24C02, .312) and resistor codes"
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "part": "host_shell",
+  "units": "m",
+  "notes": "Group 'explode' is in mm. Groups with a 'parent' are nested empties: their explode is relative to the parent group. A component may carry its own 'explode' (mm, relative to its group).",
+  "groups": [
+    {
+      "name": "host_glass",
+      "label": "Cover glass and display window",
+      "explode": [
+        0,
+        -16,
+        0
+      ],
+      "components": [
+        {
+          "name": "host_glass_cover",
+          "label": "Cover glass",
+          "partNumber": "H0216F002AMT004-1 (CG 43.3 x 43.3 x 0.7 mm)",
+          "role": "Chemically strengthened cover lens with a polished chamfered edge that protects the AMOLED and carries the capacitive touch surface."
+        },
+        {
+          "name": "host_glass_mask",
+          "label": "Black border mask",
+          "partNumber": "",
+          "role": "Black ink printed on the back of the glass around the clear 38.39 mm display window; it hides the panel border and adhesive."
+        },
+        {
+          "name": "host_ambient_sensor",
+          "label": "Sensor window",
+          "partNumber": "",
+          "role": "Clear spot in the lower bezel print that lets ambient light reach a sensor behind the glass."
+        }
+      ]
+    },
+    {
+      "name": "host_shell_front",
+      "label": "Shell body (black resin print)",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "name": "host_shell_body",
+          "label": "Main shell frame",
+          "partNumber": "",
+          "role": "Resin-printed 45.3 x 45.3 x 13.0 mm frame that seats the glass, carries both PCBs on four screw bosses and exposes the speaker grille, USB-C, keys and the two module sockets."
+        },
+        {
+          "name": "host_glass_adhesive",
+          "label": "Glass adhesive ring",
+          "partNumber": "",
+          "role": "Die-cut double-sided tape that bonds the cover glass to the shell lip."
+        },
+        {
+          "name": "host_speaker_mesh",
+          "label": "Speaker dust cloth",
+          "partNumber": "",
+          "role": "Acoustic cloth behind the eight grille slots that keeps dust out of the speaker chamber."
+        },
+        {
+          "name": "host_lightpipe_charge",
+          "label": "Charge LED light pipe",
+          "partNumber": "",
+          "role": "Clear insert that carries the charge LED glow to the slot above the USB-C port."
+        },
+        {
+          "name": "host_pin_label_right",
+          "label": "Right header pin legend",
+          "partNumber": "",
+          "role": "Printed legend naming the 2x10 expansion pins on the right-hand socket."
+        },
+        {
+          "name": "host_pin_label_left",
+          "label": "Left header pin legend",
+          "partNumber": "",
+          "role": "Printed legend naming the 2x10 expansion pins on the left-hand socket."
+        }
+      ]
+    },
+    {
+      "name": "host_keys",
+      "label": "Keys",
+      "explode": [
+        0,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "name": "host_key_function",
+          "label": "Function key",
+          "partNumber": "",
+          "explode": [
+            0,
+            0,
+            9
+          ],
+          "role": "Single click sleeps or goes back; long press starts a conversation."
+        },
+        {
+          "name": "host_key_boot",
+          "label": "BOOT key",
+          "partNumber": "",
+          "explode": [
+            0,
+            0,
+            -9
+          ],
+          "role": "Held while powering on or resetting to put the ESP32-S31 into firmware download mode."
+        },
+        {
+          "name": "host_key_power",
+          "label": "PWR key",
+          "partNumber": "",
+          "explode": [
+            0,
+            0,
+            -9
+          ],
+          "role": "Press and hold to switch the unit on or off."
+        }
+      ]
+    },
+    {
+      "name": "host_backplate",
+      "label": "Back plate",
+      "explode": [
+        0,
+        16,
+        0
+      ],
+      "components": [
+        {
+          "name": "host_backplate_plate",
+          "label": "Back plate",
+          "partNumber": "",
+          "role": "Black cover that closes the shell, clamps the BaseBoard and carries the product marking."
+        },
+        {
+          "name": "host_contact_pads",
+          "label": "Back expansion pads",
+          "partNumber": "",
+          "role": "Seven gold contacts (GND, BOOT, RST, RX, TX, 5V, GND) for pogo-pin flashing, debugging and power."
+        },
+        {
+          "name": "host_contact_carrier",
+          "label": "Pad carrier",
+          "partNumber": "",
+          "role": "Insulating insert that holds the seven contact pads in the back plate window."
+        }
+      ]
+    },
+    {
+      "name": "host_magnets",
+      "parent": "host_backplate",
+      "label": "Corner magnets",
+      "explode": [
+        0,
+        -9,
+        0
+      ],
+      "components": [
+        {
+          "name": "host_magnets_n52",
+          "label": "N52 magnets (x4)",
+          "partNumber": "N52 NdFeB 4 x 4 x 4 mm, Ni-Cu-Ni plated",
+          "role": "Four neodymium cubes in the shell corners that let the unit snap onto steel surfaces and magnetic accessories."
+        }
+      ]
+    },
+    {
+      "name": "host_screws",
+      "parent": "host_backplate",
+      "label": "Back plate screws",
+      "explode": [
+        0,
+        12,
+        0
+      ],
+      "components": [
+        {
+          "name": "host_screw_1",
+          "label": "Screw 1",
+          "partNumber": "M1.4 x 5 pan head Phillips, black oxide",
+          "role": "Clamps the back plate and BaseBoard to a shell boss."
+        },
+        {
+          "name": "host_screw_2",
+          "label": "Screw 2",
+          "partNumber": "M1.4 x 5 pan head Phillips, black oxide",
+          "role": "Clamps the back plate and BaseBoard to a shell boss."
+        },
+        {
+          "name": "host_screw_3",
+          "label": "Screw 3",
+          "partNumber": "M1.4 x 5 pan head Phillips, black oxide",
+          "role": "Clamps the back plate and BaseBoard to a shell boss."
+        },
+        {
+          "name": "host_screw_4",
+          "label": "Screw 4",
+          "partNumber": "M1.4 x 5 pan head Phillips, black oxide",
+          "role": "Clamps the back plate and BaseBoard to a shell boss."
+        }
+      ]
+    }
+  ],
+  "triangles": 34226,
+  "sources": [
+    "MODEL_BRIEF.md (outer 45.3 x 45.3 x 13.0 mm, wall 1.15 mm, layer stack, socket opening 26.0 x 5.6 mm, port/key list)",
+    "H0216F002AMT004-1 AMOLED drawing (cover glass 43.3 x 43.3 x 0.7 mm, active area 38.39 mm, centred)",
+    "Official photos esp-mosaico-v1.2-front/back/isometric(.png) and isometric-index (key shapes, slot row, back plate layout, pad names)",
+    "CoreBoard / BaseBoard photos (mounting-hole and corner-notch positions, pin names)",
+    "Hackathon photos DSC09874/09875/09876/09870/09872/00008/09924 (black shell, orange keys, home screen layout)"
+  ],
+  "estimated": [
+    "Outer corner radius 3.2 mm (brief suggested ~5 mm; photos read closer to 3-3.5 mm)",
+    "Cover glass corner radius 5.5 mm, active-area corner radius 4.6 mm, glass edge chamfer 0.15 mm",
+    "Glass lip: 0.05 mm gap, seat ledge 0.95 mm wide, ledge back face at y = -4.8 mm",
+    "Function key 8.5 x 3.2 mm at x = 11.3, y = +1.0 mm, proud 0.42 mm (+X corner per the hackathon photos)",
+    "BOOT / PWR keys 9.5 x 2.5 mm pills at x = -/+13.3 mm, y = -0.6 mm, proud 0.42 mm; 0.2 mm travel gap all round",
+    "Speaker slots: 8 x (0.8 x 2.4 mm) at 2.0 mm pitch, row centred x = -5.0, y = +1.2 mm",
+    "USB-C opening 9.2 x 3.44 mm; mic slot 1.6 x 0.6 mm at x = -6.7, y = -3.35 (over the mic position used by host_boards); charge LED slot 2.2 x 0.6 mm at x = 0; matching third slot at x = +6.7",
+    "Screw positions (+/-19.0, +/-15.3) mm, M1.4 pan head, 3.1 mm counterbore; stepped boss (3.4 mm base, 1.9 mm pin)",
+    "Magnet positions: cube centres at (+/-18.9, +/-18.9) mm, y from +1.3 to +5.3 mm",
+    "Back plate 43.9 x 43.9 x 1.2 mm inset in a 0.65 mm rim; pad window 21.2 x 2.9 mm centred z = -15.2 mm; pad sizes and 2.6-2.9 mm pitch",
+    "Back print layout, wording of the small bottom line, QR-like block size (8.6 mm) and position",
+    "Right (+X) pin legend: text follows the official front photo (3V/GND, IN/5V, UART 0/1, 38/5, CODEC 39/10/11/47/46); sticker size 26.0 x 3.1 mm and its position are estimated",
+    "Left (-X) pin legend: not legible in any photo; pin names are taken from the BaseBoard silkscreen photo and the layout is assumed to mirror the right side",
+    "Whether the black hackathon shell carries these legends at all (they are only clearly visible on the official white shell)",
+    "All internal ribs, shelves, speaker chamber, key guide posts, adhesive ring, speaker cloth and light pipe (no teardown photo available)",
+    "Ambient sensor window 1.1 mm dia at x = +3.0 mm in the lower bezel"
+  ],
+  "glbBytes": 1236220
+}

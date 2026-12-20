@@ -1,0 +1,234 @@
+{
+  "part": "interaction",
+  "units": "m",
+  "groups": [
+    {
+      "name": "interaction_pcb",
+      "label": "Interaction Module PCB",
+      "explode": [
+        30,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_pcb_board",
+          "label": "Interaction Module PCB (black soldermask, ENIG)",
+          "partNumber": "ESP-Mosaico_Interaction_V1_0",
+          "role": "Carrier board with two capacitive touch electrode mosaics, MX key footprints and sensor footprints."
+        }
+      ]
+    },
+    {
+      "name": "interaction_leds",
+      "label": "RGB status LEDs (LED 0-3)",
+      "explode": [
+        30,
+        -12,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_led0",
+          "label": "LED 0 - addressable RGB LED",
+          "partNumber": "WS2812B-2020",
+          "role": "One pixel of the four-LED status strip along the header edge, chained on LED_DATA."
+        },
+        {
+          "name": "interaction_led1",
+          "label": "LED 1 - addressable RGB LED",
+          "partNumber": "WS2812B-2020",
+          "role": "One pixel of the four-LED status strip along the header edge, chained on LED_DATA."
+        },
+        {
+          "name": "interaction_led2",
+          "label": "LED 2 - addressable RGB LED",
+          "partNumber": "WS2812B-2020",
+          "role": "One pixel of the four-LED status strip along the header edge, chained on LED_DATA."
+        },
+        {
+          "name": "interaction_led3",
+          "label": "LED 3 - addressable RGB LED",
+          "partNumber": "WS2812B-2020",
+          "role": "One pixel of the four-LED status strip along the header edge, chained on LED_DATA."
+        }
+      ]
+    },
+    {
+      "name": "interaction_pir",
+      "label": "PIR motion sensor + Fresnel dome",
+      "explode": [
+        30,
+        -24,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_pir_dome",
+          "label": "PIR Fresnel lens dome (white HDPE)",
+          "partNumber": "AS312 lens cap",
+          "role": "Multi-facet Fresnel lens that focuses body-heat infrared from several zones onto the PIR element."
+        },
+        {
+          "name": "interaction_pir_sensor",
+          "label": "Digital PIR motion sensor",
+          "partNumber": "AS312",
+          "role": "Pyroelectric infrared sensor with built-in amplifier; drives PIR_DAT high when a person moves nearby."
+        }
+      ]
+    },
+    {
+      "name": "interaction_ldr",
+      "label": "Light sensor (photoresistor)",
+      "explode": [
+        30,
+        -12,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_ldr_gl5506",
+          "label": "Photoresistor (LDR)",
+          "partNumber": "GL5506",
+          "role": "CdS light-dependent resistor; with R2 it forms a divider read on LDR_ADC to sense ambient light."
+        }
+      ]
+    },
+    {
+      "name": "interaction_ir",
+      "label": "Infrared emitter",
+      "explode": [
+        30,
+        -12,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_ir_led",
+          "label": "Infrared emitter LED (side-look)",
+          "partNumber": "XL-IR928-6C",
+          "role": "940 nm IR LED switched by Q7 from IR_DAT, used as an infrared remote-control transmitter."
+        }
+      ]
+    },
+    {
+      "name": "interaction_header",
+      "label": "2x10 right-angle pin header",
+      "explode": [
+        12,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_header_body",
+          "label": "2x10 right-angle pin header housing",
+          "partNumber": "PZ254-2-10-WS",
+          "role": "Black moulded insulator that holds the 20 pins at 2.54 mm pitch on the board edge."
+        },
+        {
+          "name": "interaction_header_pins",
+          "label": "20 tin-plated 0.64 mm square pins",
+          "partNumber": "PZ254-2-10-WS",
+          "role": "Carry 5 V, 3V3, I2C, LED data, key, touch, PIR, IR and LDR signals into the host's right socket."
+        }
+      ]
+    },
+    {
+      "name": "interaction_backside",
+      "label": "Back-side parts (EEPROM, key sockets, MOSFET, passives)",
+      "explode": [
+        30,
+        12,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_eeprom",
+          "label": "I2C EEPROM, 2 kbit (SOP-8)",
+          "partNumber": "AT24C02BS (GMIC)",
+          "role": "Stores the module ID so the host can auto-detect which Mosaico module is plugged in."
+        },
+        {
+          "name": "interaction_q7_mosfet",
+          "label": "N-channel MOSFET (SOT-23)",
+          "partNumber": "AO3400A",
+          "role": "Low-side switch that drives the IR emitter LED from the IR_DAT GPIO."
+        },
+        {
+          "name": "interaction_keysocket_l",
+          "label": "Hot-swap MX key socket (Key_L)",
+          "partNumber": "Kailh CPG151101S11 style",
+          "role": "Lets a mechanical MX key switch be pushed in from the front without soldering; reads as KEY_L."
+        },
+        {
+          "name": "interaction_keysocket_r",
+          "label": "Hot-swap MX key socket (Key_R)",
+          "partNumber": "Kailh CPG151101S11 style",
+          "role": "Lets a mechanical MX key switch be pushed in from the front without soldering; reads as KEY_R."
+        },
+        {
+          "name": "interaction_caps",
+          "label": "7 x 100 nF decoupling capacitors (0603 MLCC)",
+          "partNumber": "C1-C7 100nF",
+          "role": "Local supply decoupling for each WS2812 LED, the EEPROM and the PIR sensor."
+        },
+        {
+          "name": "interaction_resistors",
+          "label": "Chip resistors (0603)",
+          "partNumber": "R2 2k, R3 0R, R4 10k, R30 100k, R31 1k",
+          "role": "LDR divider, I2C/WP pull-ups, MOSFET gate pull-down and IR LED current-limit resistors."
+        }
+      ]
+    },
+    {
+      "name": "interaction_key_leds",
+      "label": "Key backlight LEDs (LED 4-5, reverse-mount)",
+      "explode": [
+        30,
+        22,
+        0
+      ],
+      "components": [
+        {
+          "name": "interaction_led4_key_r",
+          "label": "LED 4 (Key_R backlight)",
+          "partNumber": "WS2812 reverse-mount (SK6812MINI-E style)",
+          "role": "Reverse-mount RGB LED soldered on the back, shining through the PCB window under the key switch."
+        },
+        {
+          "name": "interaction_led5_key_l",
+          "label": "LED 5 (Key_L backlight)",
+          "partNumber": "WS2812 reverse-mount (SK6812MINI-E style)",
+          "role": "Reverse-mount RGB LED soldered on the back, shining through the PCB window under the key switch."
+        }
+      ]
+    }
+  ],
+  "triangles": 34342,
+  "sources": [
+    "Official photos esp-mosaico-interact-front.png / -back.png / -connection.png (feature positions scaled from pixels)",
+    "Schematic SCH_ESP-Mosaico_Interaction_V1_0 (part numbers: AS312, GL5506, XL-IR928-6C, AT24C02BS, AO3400A, PZ254-2-10-WS, WS2812, 7x100nF)",
+    "Hackathon photos DSC00053, DSC09881, DSC09909 (assembled orientation: header toward host, PIR at far edge)",
+    "MODEL_BRIEF.md coordinate system (socket centre y=+1.0, z=0; PCB x 23.6..62.6, z -20..20)",
+    "Cherry MX / Kailh hot-swap footprint (4.0 mm centre hole, 1.75 mm pegs at +-5.08, 3.0 mm socket holes at (3.81,-2.54) and (-2.54,-5.08))",
+    "2.54 mm pin header standard (0.64 mm square pins, 2.54 x 5.08 mm 2-row housing, 6.1 mm mating length)"
+  ],
+  "estimated": [
+    "PCB outline 40.0 (Z) x 39.0 (X) mm from the brief; corner radii 2.0 mm (header edge) / 2.6 mm (PIR edge) from photo",
+    "PCB thickness 1.6 mm (not 1.0): chosen because hot-swap key sockets and reverse-mount LEDs are designed for 1.6 mm boards",
+    "PCB mid-plane at y = -2.34 mm (NOT +1.0 as in the brief): the back photo shows both header rows surface-mounted on the back face, so the board sits 3.34 mm in front of the socket centre while the pin rows land at y = -0.27 and +2.27 (socket centre +1.0)",
+    "Header housing overhang past the PCB edge 0.95 mm (photo suggests ~1.8 mm; reduced so the housing face is flush with the host shell at x = 22.65 while the PCB keeps x = 23.6)",
+    "All feature positions (LEDs, mounting holes, clusters, labels, passives) scaled from the two official photos, +-0.3 mm",
+    "Touch/key cluster 15.6 mm square, 3x3 tiles, 0.2 mm gaps; mounting pads 3.9 mm square, holes 2.0 mm",
+    "Key LED window 3.7 mm square at 4.45 mm above the switch centre",
+    "PIR lens: 12.6 mm dome on 3.2 mm skirt, 9.5 mm tall, facet layout 1 + 6 + 12; can 8.3 mm dia x 4.5 mm",
+    "GL5506 body 5.1 mm dia x 2.0 mm, raised 0.95 mm on its leads; lead pitch 3.4 mm",
+    "XL-IR928-6C modelled as an upright side-look package 4.4 x 1.6 x 5.4 mm with a 2 mm lens facing off the board edge",
+    "Header tail shapes and pad positions (near row pads centred 15.45 mm, far row 10.6 mm from board centre)",
+    "Hot-swap socket outline traced from the back photo; 1.8 mm tall",
+    "Passive sizes taken as 0603; resistor value codes are illustrative",
+    "Copper trace relief and via positions are representative, not the real layout",
+    "Fonts: Century Gothic substitutes for the board's typeface; small ESPRESSIF text replaces the logo marks; IC markings illustrative"
+  ]
+}

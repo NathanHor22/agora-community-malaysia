@@ -1,0 +1,32 @@
+# Local authoring files and build outputs
+blender/
+scripts/
+*.tsbuildinfo
+.next/
+node_modules/
+
+# Unused exports and earlier cuts
+public/models/kit.glb
+public/models/kit.json
+public/video/draw.*
+public/video/opening.*
+
+# Unpublished event photos. Remove an entry when featuring it on the site.
+public/photos/DSC00017.jpg
+public/photos/DSC00039.jpg
+public/photos/DSC00058.jpg
+public/photos/DSC00123.jpg
+public/photos/DSC00135.jpg
+public/photos/DSC00150.jpg
+public/photos/DSC00153.jpg
+public/photos/DSC00162.jpg
+public/photos/DSC00187.jpg
+public/photos/DSC09786.jpg
+public/photos/DSC09812.jpg
+public/photos/DSC09830.jpg
+public/photos/DSC09857.jpg
+public/photos/DSC09870.jpg
+public/photos/DSC09875.jpg
+public/photos/DSC09925.jpg
+public/photos/DSC09933.jpg
+public/photos/DSC09978.jpg

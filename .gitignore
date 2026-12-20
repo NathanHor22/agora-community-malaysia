@@ -1,0 +1,68 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# Local 3D working files and unused exports
+/blender/
+/public/models/kit.glb
+/public/models/kit.json
+/public/video/draw.*
+/public/video/opening.*
+
+# Unpublished event photos, also excluded from Vercel
+/public/photos/DSC00017.jpg
+/public/photos/DSC00039.jpg
+/public/photos/DSC00058.jpg
+/public/photos/DSC00123.jpg
+/public/photos/DSC00135.jpg
+/public/photos/DSC00150.jpg
+/public/photos/DSC00153.jpg
+/public/photos/DSC00162.jpg
+/public/photos/DSC00187.jpg
+/public/photos/DSC09786.jpg
+/public/photos/DSC09812.jpg
+/public/photos/DSC09830.jpg
+/public/photos/DSC09857.jpg
+/public/photos/DSC09870.jpg
+/public/photos/DSC09875.jpg
+/public/photos/DSC09925.jpg
+/public/photos/DSC09933.jpg
+/public/photos/DSC09978.jpg

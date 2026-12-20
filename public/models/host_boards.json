@@ -1,0 +1,509 @@
+{
+ "part": "host_boards",
+ "units": "m",
+ "axes": "GLB is +Y up. Brief axes (X right, Y depth with screen at -Y, Z up) map to glTF as (x, y, z)_gltf = (X, Z, -Y).",
+ "explodeAxes": "explode is [dx, dy, dz] in mm in brief/Blender axes (stack separates along Y); explodeGltf is the same offset in glTF axes.",
+ "groups": [
+  {
+   "name": "host_amoled",
+   "label": "2.16\" AMOLED touch display",
+   "explode": [
+    0.0,
+    -30.0,
+    0.0
+   ],
+   "explodeGltf": [
+    0.0,
+    0.0,
+    30.0
+   ],
+   "triangles": 9466,
+   "mountedOn": null,
+   "components": [
+    {
+     "name": "host_amoled_panel",
+     "label": "AMOLED panel",
+     "partNumber": "Huaxia H0216F002AMT004-1 (2.16\", 480 x 480)",
+     "role": "Self-emissive 480 x 480 AMOLED touch panel, 38.39 mm square active area, driven over QSPI by a CO5300 controller."
+    },
+    {
+     "name": "host_amoled_fpc",
+     "label": "Display flex cable",
+     "partNumber": "polyimide FPC, folded behind the panel",
+     "role": "Flexible printed circuit that carries display data, touch signals and power from the CoreBoard to the panel."
+    },
+    {
+     "name": "host_amoled_btb_plug",
+     "label": "24-pin display plug",
+     "partNumber": "0.4 mm pitch 24-pin BTB plug",
+     "role": "Plug on the end of the display flex that snaps into the 24-pin socket on the CoreBoard."
+    },
+    {
+     "name": "host_amoled_pmic",
+     "label": "BV6810A AMOLED power IC",
+     "partNumber": "BV6810A",
+     "role": "Power-management chip that generates the positive and negative supply voltages the AMOLED pixels need."
+    },
+    {
+     "name": "host_amoled_touch_ic",
+     "label": "CST9220 touch controller",
+     "partNumber": "CST9220",
+     "role": "Capacitive touch controller that reports finger positions on the screen over I2C (address 0x5A)."
+    },
+    {
+     "name": "host_amoled_driver",
+     "label": "CO5300 display driver",
+     "partNumber": "CO5300 (chip-on-film)",
+     "role": "AMOLED driver chip that receives pixels over QSPI and drives the 480 x 480 matrix."
+    },
+    {
+     "name": "host_amoled_fpc_passives",
+     "label": "Passives and discretes (back)",
+     "partNumber": "0201/0402/0603 MLCCs, resistors, diodes",
+     "role": "Decoupling capacitors, pull-up resistors and protection diodes that keep the supplies clean and the signals safe."
+    }
+   ]
+  },
+  {
+   "name": "host_coreboard",
+   "label": "ESP-Mosaico CoreBoard V1.2",
+   "explode": [
+    0.0,
+    -12.0,
+    0.0
+   ],
+   "explodeGltf": [
+    0.0,
+    0.0,
+    12.0
+   ],
+   "triangles": 115716,
+   "mountedOn": null,
+   "components": [
+    {
+     "name": "host_coreboard_pcb",
+     "label": "CoreBoard PCB",
+     "partNumber": "ESP-Mosaico CoreBoard V1.2 (260821)",
+     "role": "Four-layer black circuit board carrying the SoC, radio, sensors, audio and power circuits."
+    },
+    {
+     "name": "host_coreboard_soc",
+     "label": "ESP32-S31 SoC",
+     "partNumber": "ESP32-S31NRV16",
+     "role": "Main processor: a dual-core RISC-V chip with Wi-Fi 6, Bluetooth and 16 MB of built-in RAM that runs the whole device."
+    },
+    {
+     "name": "host_coreboard_xtal",
+     "label": "40 MHz crystal",
+     "partNumber": "40 MHz 2016 SMD crystal (X2)",
+     "role": "Quartz crystal that gives the SoC and its radio a precise 40 MHz clock."
+    },
+    {
+     "name": "host_coreboard_antenna",
+     "label": "Ceramic chip antenna",
+     "partNumber": "KH-3216-A35",
+     "role": "2.4 GHz ceramic antenna that sends and receives the Wi-Fi and Bluetooth radio signals."
+    },
+    {
+     "name": "host_coreboard_nand",
+     "label": "SPI NAND flash",
+     "partNumber": "GD5F1GM7UEYIGR",
+     "role": "1 Gbit (128 MB) NAND flash that stores large assets such as sounds, images and models."
+    },
+    {
+     "name": "host_coreboard_nor",
+     "label": "SPI NOR flash",
+     "partNumber": "GD25Q128EWIGR",
+     "role": "16 MB NOR flash that holds the firmware the SoC boots from."
+    },
+    {
+     "name": "host_coreboard_imu",
+     "label": "BMI270 6-axis IMU",
+     "partNumber": "BMI270",
+     "role": "Motion sensor: an accelerometer and gyroscope that feel how the device is tilted, shaken or turned."
+    },
+    {
+     "name": "host_coreboard_mag_right",
+     "label": "BMM150 magnetometer #2",
+     "partNumber": "BMM150",
+     "role": "3-axis magnetometer (I2C 0x11) that senses magnets in a module snapped onto the right side."
+    },
+    {
+     "name": "host_coreboard_mag_left",
+     "label": "BMM150 magnetometer #3",
+     "partNumber": "BMM150",
+     "role": "3-axis magnetometer (I2C 0x12) that senses magnets in a module snapped onto the left side."
+    },
+    {
+     "name": "host_coreboard_codec",
+     "label": "ES8311 audio codec",
+     "partNumber": "ES8311",
+     "role": "Audio codec: turns the microphone signal into digital audio and plays the agent's voice back."
+    },
+    {
+     "name": "host_coreboard_amp",
+     "label": "NS4150B class-D amplifier",
+     "partNumber": "NS4150B",
+     "role": "3 W filterless class-D amplifier that drives the speaker from the codec output."
+    },
+    {
+     "name": "host_coreboard_ldo",
+     "label": "HE9073 audio LDO",
+     "partNumber": "HE9073A33M5R",
+     "role": "Low-noise 3.3 V regulator that gives the audio codec its own clean supply."
+    },
+    {
+     "name": "host_coreboard_pwr_ctrl",
+     "label": "SAM8108 power controller",
+     "partNumber": "SAM8108",
+     "role": "Power on/off controller: latches the device on or off when the PWR button is pressed."
+    },
+    {
+     "name": "host_coreboard_buck",
+     "label": "TLV62569 buck converter",
+     "partNumber": "TLV62569DBVR",
+     "role": "Step-down converter that turns the battery voltage into the main 3.3 V system rail."
+    },
+    {
+     "name": "host_coreboard_buck_inductor",
+     "label": "2.2 uH power inductor",
+     "partNumber": "2.2 uH shielded inductor (2R2)",
+     "role": "Energy-storage coil for the 3.3 V buck converter."
+    },
+    {
+     "name": "host_coreboard_q_sw",
+     "label": "Power switch (SOT-23-5)",
+     "partNumber": "unidentified (marking unreadable in photo)",
+     "role": "Small power-path switch beside the buck converter; exact part not identifiable from the photo."
+    },
+    {
+     "name": "host_coreboard_boost",
+     "label": "SY7088 boost converter",
+     "partNumber": "SY7088DGC",
+     "role": "Step-up converter that raises the battery voltage to 5 V for modules and USB output."
+    },
+    {
+     "name": "host_coreboard_boost_inductor",
+     "label": "1.5 uH power inductor",
+     "partNumber": "1.5 uH moulded inductor",
+     "role": "Energy-storage coil for the 5 V boost converter."
+    },
+    {
+     "name": "host_coreboard_display_socket",
+     "label": "24-pin display connector",
+     "partNumber": "BTB0.408-24PLBDR-M41",
+     "role": "Board-to-board socket where the AMOLED display and touch flex cable plugs in."
+    },
+    {
+     "name": "host_coreboard_charger",
+     "label": "TP4057 battery charger",
+     "partNumber": "TP4057",
+     "role": "Linear Li-ion charger that tops up the 65 mAh cell from USB at about 65 mA."
+    },
+    {
+     "name": "host_coreboard_fuel_gauge",
+     "label": "BQ27220 fuel gauge",
+     "partNumber": "BQ27220YZFR",
+     "role": "Battery fuel gauge that measures voltage and current to report the charge percentage."
+    },
+    {
+     "name": "host_coreboard_shunt",
+     "label": "10 mOhm sense resistor",
+     "partNumber": "0.01 ohm current-sense resistor",
+     "role": "Tiny precision resistor the fuel gauge uses to measure battery current."
+    },
+    {
+     "name": "host_coreboard_usb_pd",
+     "label": "HUSB320 USB-C controller",
+     "partNumber": "HUSB320_BA000-QN12R",
+     "role": "USB Type-C port controller that detects cable orientation and decides whether the port takes or gives power."
+    },
+    {
+     "name": "host_coreboard_usb_switch",
+     "label": "TPS2041B USB power switch",
+     "partNumber": "TPS2041BDBVR",
+     "role": "Current-limited switch that protects the 5 V output of the USB-C port."
+    },
+    {
+     "name": "host_coreboard_chr_led",
+     "label": "Charge LED",
+     "partNumber": "A-SP1102AS1AW1D-C02-2C",
+     "role": "Side-firing status LED: orange while charging, white when the battery is full."
+    },
+    {
+     "name": "host_coreboard_mic_gasket",
+     "label": "Microphone acoustic gasket",
+     "partNumber": "foam gasket",
+     "role": "Foam pad that seals the sound path between the shell and the microphone port hole."
+    },
+    {
+     "name": "host_coreboard_q1",
+     "label": "Dual MOSFET (4S21S)",
+     "partNumber": "WST2011 (assignment estimated)",
+     "role": "Power-path MOSFET pair that switches between USB and battery power."
+    },
+    {
+     "name": "host_coreboard_q2",
+     "label": "Load switch (PL1)",
+     "partNumber": "unidentified SOT-23-5 (marking PL1)",
+     "role": "Load switch in the 5 V power path."
+    },
+    {
+     "name": "host_coreboard_q3",
+     "label": "Dual N-MOSFET level shifter",
+     "partNumber": "LBSS138DW1T1G",
+     "role": "Dual MOSFET used as a small signal switch / level shifter."
+    },
+    {
+     "name": "host_coreboard_q4",
+     "label": "Dual N-MOSFET motor driver",
+     "partNumber": "BSS138PS,115",
+     "role": "Dual MOSFET that switches the vibration motor on and off."
+    },
+    {
+     "name": "host_coreboard_btb_male",
+     "label": "60-pin board-to-board plug",
+     "partNumber": "HC-PBB05-2-60-M-H1.0-G1-R-P-04",
+     "role": "0.5 mm pitch 60-pin connector that carries power and 30 GPIOs down to the BaseBoard."
+    },
+    {
+     "name": "host_coreboard_sw_function",
+     "label": "Function button switch",
+     "partNumber": "GT-TC041B-H036-L1N",
+     "role": "Side-actuated tact switch under the orange Function (AI) key, read on GPIO7."
+    },
+    {
+     "name": "host_coreboard_sw_pwr",
+     "label": "PWR button switch",
+     "partNumber": "GT-TC041B-H036-L1N",
+     "role": "Side-actuated tact switch under the PWR key; one press turns the device on or off."
+    },
+    {
+     "name": "host_coreboard_sw_boot",
+     "label": "BOOT button switch",
+     "partNumber": "GT-TC041B-H036-L1N",
+     "role": "Side-actuated tact switch under the BOOT key; hold it at power-up to enter firmware download mode."
+    },
+    {
+     "name": "host_coreboard_usbc",
+     "label": "USB Type-C receptacle",
+     "partNumber": "USB-C 16-pin receptacle (161N-4OSD43)",
+     "role": "USB 2.0 High-Speed port for power, battery charging, firmware download and data."
+    },
+    {
+     "name": "host_coreboard_mic",
+     "label": "MEMS microphone",
+     "partNumber": "LMA2718B331-OE1",
+     "role": "Bottom-port MEMS microphone that listens through a hole in the board and feeds the audio codec."
+    },
+    {
+     "name": "host_coreboard_motor",
+     "label": "Vibration motor",
+     "partNumber": "Z3OC1T8219731 (marked K65C)",
+     "role": "Tiny eccentric-weight motor that buzzes for haptic feedback, driven from GPIO8."
+    },
+    {
+     "name": "host_coreboard_passives_front",
+     "label": "Passives and discretes (front)",
+     "partNumber": "0201/0402/0603 MLCCs, resistors, diodes",
+     "role": "Decoupling capacitors, pull-up resistors and protection diodes that keep the supplies clean and the signals safe."
+    },
+    {
+     "name": "host_coreboard_passives_back",
+     "label": "Passives and discretes (back)",
+     "partNumber": "0201/0402/0603 MLCCs, resistors, diodes",
+     "role": "Decoupling capacitors, pull-up resistors and protection diodes that keep the supplies clean and the signals safe."
+    }
+   ]
+  },
+  {
+   "name": "host_speaker",
+   "label": "Speaker",
+   "explode": [
+    0.0,
+    18.0,
+    0.0
+   ],
+   "explodeGltf": [
+    0.0,
+    0.0,
+    -18.0
+   ],
+   "triangles": 7006,
+   "mountedOn": "host_baseboard",
+   "components": [
+    {
+     "name": "host_speaker_box",
+     "label": "Speaker enclosure",
+     "partNumber": "side-firing speaker box",
+     "role": "Sealed plastic chamber that gives the micro speaker its back volume and channels sound to the grille slots on the top edge."
+    },
+    {
+     "name": "host_speaker_driver",
+     "label": "Micro speaker",
+     "partNumber": "oval micro speaker (8 ohm class)",
+     "role": "Tiny oval loudspeaker driven by the NS4150B amplifier; it plays the agent's voice and sounds."
+    },
+    {
+     "name": "host_speaker_plug",
+     "label": "Speaker plug",
+     "partNumber": "HC-1.0 2-pin plug",
+     "role": "Small 1.0 mm pitch plug that connects the speaker leads to socket H4 on the BaseBoard."
+    },
+    {
+     "name": "host_speaker_wire_red",
+     "label": "Speaker leads",
+     "partNumber": "twisted red/black 30 AWG pair",
+     "role": "Thin twisted wire pair carrying the amplified audio signal from H4 to the speaker."
+    }
+   ]
+  },
+  {
+   "name": "host_battery",
+   "label": "65 mAh Li-ion battery",
+   "explode": [
+    0.0,
+    18.0,
+    0.0
+   ],
+   "explodeGltf": [
+    0.0,
+    0.0,
+    -18.0
+   ],
+   "triangles": 2624,
+   "mountedOn": "host_baseboard",
+   "components": [
+    {
+     "name": "host_battery_cell",
+     "label": "501220 Li-ion pouch cell",
+     "partNumber": "501220 3.7 V 65 mAh 0.2405 Wh",
+     "role": "Rechargeable lithium-ion pouch cell that powers the device when it is unplugged."
+    },
+    {
+     "name": "host_battery_pcm",
+     "label": "Battery protection board",
+     "partNumber": "Li-ion protection PCM (Kapton wrapped)",
+     "role": "Small protection circuit that cuts the cell off on over-charge, over-discharge or a short circuit."
+    },
+    {
+     "name": "host_battery_plug",
+     "label": "Battery plug",
+     "partNumber": "HC-1.0 2-pin plug",
+     "role": "Small 1.0 mm pitch plug that connects the battery leads to socket BAT1 on the BaseBoard."
+    },
+    {
+     "name": "host_battery_wire_red",
+     "label": "Battery leads",
+     "partNumber": "red (+) / black (-) leads",
+     "role": "Positive and negative leads from the protection board to connector BAT1."
+    }
+   ]
+  },
+  {
+   "name": "host_baseboard",
+   "label": "ESP-Mosaico BaseBoard-A V1.2",
+   "explode": [
+    0.0,
+    18.0,
+    0.0
+   ],
+   "explodeGltf": [
+    0.0,
+    0.0,
+    -18.0
+   ],
+   "triangles": 34262,
+   "mountedOn": null,
+   "components": [
+    {
+     "name": "host_baseboard_pcb",
+     "label": "BaseBoard PCB",
+     "partNumber": "ESP-Mosaico BaseBoard-A V1.2 (260821)",
+     "role": "Cross-shaped carrier board that holds the battery, speaker and the two module sockets, with 7 debug pads on the back."
+    },
+    {
+     "name": "host_baseboard_btb_female",
+     "label": "60-pin board-to-board socket",
+     "partNumber": "HC-PBB05-2-60-F-H4.5-G1-R-P-04",
+     "role": "Tall 60-pin socket that mates with the CoreBoard and sets the 4.5 mm gap for the battery and speaker."
+    },
+    {
+     "name": "host_baseboard_socket_right",
+     "label": "Right expansion socket (H1)",
+     "partNumber": "B-2200R20P-B120",
+     "role": "Side-entry 2 x 10 female header, 2.54 mm pitch: the slot where a module such as the Interaction board plugs in."
+    },
+    {
+     "name": "host_baseboard_socket_left",
+     "label": "Left expansion socket (H2)",
+     "partNumber": "B-2200R20P-B120",
+     "role": "Side-entry 2 x 10 female header, 2.54 mm pitch: the slot where a module such as the Camera plugs in."
+    },
+    {
+     "name": "host_baseboard_bat1",
+     "label": "Battery connector (BAT1)",
+     "partNumber": "HC-1.0-2PWT",
+     "role": "1.0 mm pitch 2-pin socket where the Li-ion cell plugs in."
+    },
+    {
+     "name": "host_baseboard_h4",
+     "label": "Speaker connector (H4)",
+     "partNumber": "HC-1.0-2PWT",
+     "role": "1.0 mm pitch 2-pin socket where the speaker leads plug in."
+    },
+    {
+     "name": "host_baseboard_buck",
+     "label": "TLV62569 buck converter",
+     "partNumber": "TLV62569DBVR",
+     "role": "Step-down converter that makes the separate 3.3 V rail supplied to plugged-in modules."
+    },
+    {
+     "name": "host_baseboard_inductor",
+     "label": "2.2 uH power inductor",
+     "partNumber": "2.2 uH inductor (L5)",
+     "role": "Energy-storage coil for the module 3.3 V buck converter."
+    },
+    {
+     "name": "host_baseboard_pmos",
+     "label": "AO3401A P-MOSFET",
+     "partNumber": "AO3401A",
+     "role": "P-channel MOSFET that switches the module power rail on when GPIO60 is driven low."
+    },
+    {
+     "name": "host_baseboard_passives_front",
+     "label": "Passives and discretes (front)",
+     "partNumber": "0201/0402/0603 MLCCs, resistors, diodes",
+     "role": "Decoupling capacitors, pull-up resistors and protection diodes that keep the supplies clean and the signals safe."
+    }
+   ]
+  }
+ ],
+ "triangles": 169074,
+ "materials_note": "host_screen_emissive is a separate material (emissive home-screen texture) so the site can swap it.",
+ "sources": [
+  "Espressif ESP-Mosaico user guide photos: esp-mosaico-v1.2-coreboard-front/back.png, baseboard-front/back.png, v1.2-front/back.png",
+  "SCH_ESP-Mosaico_CoreBoard_V1_2_1 (2026-09-24) schematic: part numbers, connector types",
+  "SCH_ESP-Mosaico_BaseBoard_A_V1_2_1 (2026-09-04) schematic: part numbers, connector types",
+  "Huaxia H0216F002AMT004-1 drawing p5: panel 40.29 x 41.09 x 0.8 mm, AA 38.39 mm, CG offsets 1.52 / 2.15 mm",
+  "MODEL_BRIEF.md layer stack (board Y positions, USB-C centre, socket centre)",
+  "Standard package outlines: QFN/WSON/SOT-23/SOT-363/MSOP-8/SOD-123/0402/0603, USB Type-C receptacle 8.94 x 3.16 x 7.35 mm, 2.54 mm headers"
+ ],
+ "estimated": [
+  "CoreBoard outline 41.6 x 41.3 mm with stepped top/bottom edges, and BaseBoard outline 41.6 x 41.0 mm (scaled from photos); BaseBoard corner notches enlarged from the photo-measured 3.6 mm to 4.0 mm so they clear the shell 4 mm magnets at (+/-18.9, +/-18.9)",
+  "Mounting holes at (+/-19.0, +/-15.3) mm to match the shell screw bosses (photo measure 38 x 30 mm +/-0.5); CoreBoard hole dia 2.1 mm to pass the 1.9 mm boss pin, BaseBoard hole dia 1.9 mm",
+  "Function tact switch kept at the photo-measured x = +13.25 mm (shell key is centred at x = +11.3, 8.5 mm wide, so the actuator sits under the key but 1.95 mm off its centre)",
+  "Every component X/Z position (measured from the callout photos, about +-0.3 mm)",
+  "PCB thickness 1.0 mm for both boards",
+  "ESP32-S31 package modelled as 8 x 8 mm QFN80 (measured from photo against the 8 x 6 mm NAND)",
+  "Heights of all parts not covered by a standard outline (speaker box 4.2 mm, tact switches 1.6 mm, 60-pin socket 4.3 mm, JST-style connectors 2.8 mm, foam gasket 1.2 mm)",
+  "Battery modelled 4.3 mm thick and 21.4 mm long overall (nominal 501220 = 5.0 x 12 x 20 mm) so that it fits the 4.5 mm board gap of the brief",
+  "2 x 10 socket body 6.2 x 26.0 x 4.48 mm (a standard part is about 5.0 mm thick; thinned to clear the CoreBoard in the 4.5 mm gap), pin rows kept at y = +1.0 +- 1.27 mm",
+  "USB-C shell centre placed at y = -0.2 mm per the brief, which sinks the shell 0.78 mm into the 1.0 mm PCB (photo suggests a plain top-mount part; no PCB notch is modelled)",
+  "Display flex path, 24-pin plug height (1.45 mm stack), driver / power / touch IC placement on the flex (the drawing shows a different, 31-pin tail)",
+  "AMOLED outer corner radius 6.0 mm and active-area corner radius 5.2 mm",
+  "Vibration motor 3.2 mm dia x 6.3 mm can plus 2.75 mm eccentric weight",
+  "Copper trace pattern, via positions and most passive values/orientations are plausible reconstructions, not the real layout",
+  "Unreadable SOT-23 markings (parts labelled unidentified in the component list)"
+ ]
+}
